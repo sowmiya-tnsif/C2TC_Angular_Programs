@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html ng-app="ProductApp">
+  <head>
+    <title>Angular Directive Example</title>
+  </head>
+
+  <style>
+      .product-card
+      {
+        border: 1px solid #ddd;
+        padding: 15px; 
+        margin: 10px;
+        border-radius: 8px;
+        width: 250px;
+      }
+
+      .product.name{
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+      }
+
+
+      .product-price
+      {
+        color: cadetblue;
+        font-size: 16px;
+      }
+
+
+
+  </style>
+
+
+
+  <body>
+
+    <div ng-controller="ProductController">
+    <h2>Available Products</h2>
+
+      <div *ngFor="let product of products" class="product-card">
+
+        <div class="product-name">{{product.name}}</div>
+        <div >{{product.description}}</div>
+        <div class="product-price">{{product.price}}</div>
+
+
+      </div>
+
+
+    </div>  
+
+
+    <script>
+
+      var app = angular.module('ProductApp', [])
+      app.controller('ProductController', function($scope)
+      {
+      
+        $scope.products = [{
+  name:'Laptop', description: 'New Product', price: '$13000'
+},
+
+{
+  name:'Phome', description: 'Newly Launched Mobiles', price: '$5000'
+},
+
+{
+  name:'Tablet', description: 'Branded Tablets', price: '$10000'
+},
+
+{
+  name:'Smartwatch', description: 'Long lasting battery', price: '$1000'
+      }];
+    }
+
+  );
+
+    </script>
+
+
+  </body>
+
+
+</html>
+
+
+
